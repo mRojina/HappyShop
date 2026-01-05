@@ -22,4 +22,13 @@ public class Cart {
     public List<CartItem> getItems() {
         return items;
     }
+    public double calculateTotal() {
+        double total = 0.0;
+
+        for (CartItem item : items) {
+            total += item.getProduct().getPrice() * item.getQuantity();
+        }
+
+        return total;
+    }
 }
