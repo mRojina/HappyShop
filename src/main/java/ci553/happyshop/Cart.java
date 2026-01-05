@@ -12,6 +12,16 @@ public class Cart {
     }
 
     public void addItem(CartItem item) {
+        for (CartItem existingItem : items) {
+            if (existingItem.getProduct().getName()
+                    .equals(item.getProduct().getName())) {
+
+                existingItem.setQuantity(
+                        existingItem.getQuantity() + item.getQuantity()
+                );
+                return;
+            }
+        }
         items.add(item);
     }
 
